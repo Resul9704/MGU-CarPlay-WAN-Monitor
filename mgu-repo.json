@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "tools": [
+    {
+      "id": "reski_cpw_monitor",
+      "path": "native/reski_carplay_wan_monitor",
+      "version": "0.1.0",
+      "title": "CarPlay WAN Monitor",
+      "description": "Read-only monitor for MGU Wi-Fi uplink, CarPlay interfaces, routes and traffic counters. Includes a local status dashboard.",
+      "mguHmi": ["ID7"],
+      "service": {
+        "exec": "mgu-carplay-wan.js",
+        "args": [],
+        "after": ["mgu-uplink.service"],
+        "wantedBy": "multi-user.target"
+      }
+    }
+  ]
+}

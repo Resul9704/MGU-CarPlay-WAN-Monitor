@@ -1,0 +1,15 @@
+'use strict';
+var fs = require('fs');
+var path = require('path');
+var root = path.resolve(__dirname, '..');
+var repo = JSON.parse(fs.readFileSync(path.join(root, 'mgu-repo.json'), 'utf8'));
+if (repo.schema !== 1 || !Array.isArray(repo.tools) || repo.tools.length !== 1) throw new Error('invalid mgu-repo.json');
+var tool = repo.tools[0];
+if (tool.id !== 'reski_cpw_monitor' || tool.mguHmi.indexOf('ID7') < 0) throw new Error('wrong tool metadata');
+var base = path.join(root, tool.path);
+if (!fs.existsSync(path.join(base, tool.service.exec))) throw new Error('service executable missing');
+if (!fs.existsSync(path.join(base, 'dashboard.html'))) throw new Error('dashboard missing');
+if (!fs.existsSync(path.join(base, 'config.json'))) throw new Error('config missing');
+var js = fs.readFileSync(path.join(base, tool.service.exec), 'utf8');
+if (js.indexOf("enabled: false") < 0 || js.indexOf("disabled-by-design") < 0) throw new Error('forwarding must remain disabled in 0.1.0');
+console.log('OK: repository manifest, service, dashboard and safety gate');
